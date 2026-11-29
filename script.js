@@ -216,3 +216,44 @@ copyBtn.addEventListener("click", async () => {
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2000);
 });
+// Touch bubbles (phones)
+function makeBubble(x, y, big) {
+    const bubble = document.createElement("span");
+    bubble.className = "touch-bubble";
+
+    const size = big ? 40 + Math.random() * 30 : 12 + Math.random() * 14;
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+    bubble.style.left = x + "px";
+    bubble.style.top = y + "px";
+    bubble.style.setProperty("--drift", (Math.random() * 40 - 20) + "px");
+
+    document.body.appendChild(bubble);
+    bubble.addEventListener("animationend", () => bubble.remove());
+    setTimeout(() => bubble.remove(), 1500);
+}
+
+// Tap: one big bubble and a few small ones
+document.addEventListener("touchstart", (e) => {
+    const touch = e.touches[0];
+    makeBubble(touch.clientX, touch.clientY, true);
+
+    for (let i = 0; i < 3; i++) {
+        makeBubble(
+            touch.clientX + (Math.random() * 40 - 20),
+            touch.clientY + (Math.random() * 40 - 20),
+            false
+        );
+    }
+}, { passive: true });
+
+// Drag: a light bubble trail
+let lastBubble = 0;
+document.addEventListener("touchmove", (e) => {
+    const now = Date.now();
+    if (now - lastBubble < 80) return;
+    lastBubble = now;
+
+    const touch = e.touches[0];
+    makeBubble(touch.clientX, touch.clientY, false);
+}, { passive: true });
