@@ -3,14 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Faraji Gibson | Web Developer</title>
+    <meta name="description" content="Faraji Gibson's web developer portfolio with HTML, CSS and JavaScript projects.">
+    <meta name="theme-color" content="#0b1d3a">
+    <meta property="og:title" content="Faraji Gibson | Web Developer">
+    <meta property="og:description" content="Check out my portfolio and projects.">
+    <meta property="og:image" content="https://gibsonfaraji17-star.github.io/TEST-ONE/images/profile.jpg">
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
+    <div id="loader"><div class="spinner"></div></div>
+    <div id="cursor-glow"></div>
    <header>
     <nav>
-        <h2 class="logo">MyPortfolio</h2>
+        <a href="#home" class="logo-wrap">
+            <img src="images/favicon.png" alt="Faraji" class="logo-img">
+            <h2 class="logo">Faraji Gibson</h2>
+        </a>
         <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -19,6 +30,7 @@
             <li><a href="#contact">Contact</a></li>
         </ul>
         <button id="theme-toggle">🌙</button>
+        <button id="menu-btn" aria-label="Menu">☰</button>
     </nav>
 </header>
 
@@ -26,8 +38,10 @@
     <div class="hero-content">
         <div class="hero-text">
             <h1>Hello, I'm Faraji Gibson, a web developer.</h1>
+            <h3 class="typing">I am a <span id="typed"></span><span class="cursor">|</span></h3>
             <p>I build responsive websites using HTML, CSS and JavaScript.</p>
             <a href="#projects" class="btn">View Projects</a>
+            <a href="resume.pdf" download class="btn btn-light">Download Resume</a>
         </div>
         <img src="images/profile.jpg" alt="Faraji Gibson" class="hero-img">
     </div>
@@ -45,9 +59,9 @@
         <div class="about-text">
             <p>I am a student at Institute of Accountants Arusha pursuing my degree in Cyber Security currently year two. I have a passion for web development and enjoy creating user-friendly websites. I am constantly learning new technologies and improving my skills to stay up-to-date in the ever-evolving field of web development..</p>
             <div class="stats">
-                <div><h3>2</h3><span>Live project</span></div>
-                <div><h3>3</h3><span>Core languages</span></div>
-                <div><h3>Daily</h3><span>Learning</span></div>
+                <div><h3 class="counter" data-target="2">0</h3><span>Projects built</span></div>
+                <div><h3 class="counter" data-target="3">0</h3><span>Core languages</span></div>
+                <div><h3 class="counter" data-target="4">0</h3><span>Tools learned</span></div>
             </div>
         </div>
     </div>
@@ -71,16 +85,47 @@
     </div>
 </section>
 
+<section id="journey">
+    <h2>My Journey</h2>
+    <div class="timeline">
+        <div class="timeline-item reveal">
+            <span class="date">Oct 2026</span>
+            <h3>Started web development</h3>
+            <p>Learned HTML, CSS and JavaScript using VS Code.</p>
+        </div>
+        <div class="timeline-item reveal">
+            <span class="date">Oct 2026</span>
+            <h3>Launched my portfolio</h3>
+            <p>Published it online with GitHub Pages and a working contact form.</p>
+        </div>
+        <div class="timeline-item reveal">
+            <span class="date">Oct 2026</span>
+            <h3>Built a To-Do List app</h3>
+            <p>Used Local Storage so tasks stay saved in the browser.</p>
+        </div>
+        <div class="timeline-item reveal">
+            <span class="date">Coming soon</span>
+            <h3>Project 3</h3>
+            <p>The next challenge is on its way.</p>
+        </div>
+    </div>
+</section>
+
 <section id="projects">
     <h2>Projects</h2>
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Websites</button>
+        <button class="filter-btn" data-filter="app">Apps</button>
+    </div>
     <div class="projects-grid">
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-category="web">
             <div class="project-icon">🌐</div>
             <h3>Portfolio Website</h3>
             <p>This website, built with HTML, CSS and JavaScript.</p>
             <a href="#home" class="btn">View</a>
         </div>
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-category="app">
     <img src="images/todo-listapp.png" alt="To-Do List App" class="project-img">
     <h3>To-Do List App</h3>
     <p>Make your task management easier with this simple and intuitive to-do list app, that helps you stay organized and productive through out your day. The app contains user friendly features and easy to master. Thanks and enjoy using this app!</p>
@@ -100,6 +145,25 @@
 
 <section id="contact">
     <h2>Contact Me</h2>
+    <div class="contact-cards">
+    <div class="contact-card reveal">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Email</h3>
+        <p id="email-text">gibsonfaraji2@gmail.com</p>
+        <button id="copy-email">Copy</button>
+    </div>
+    <div class="contact-card reveal">
+        <i class="fa-brands fa-whatsapp"></i>
+        <h3>WhatsApp</h3>
+        <p>Chat with me directly</p>
+        <a href="https://wa.me/255620804328" target="_blank" class="btn">Message</a>
+    </div>
+    <div class="contact-card reveal">
+        <i class="fa-solid fa-location-dot"></i>
+        <h3>Location</h3>
+        <p>Arusha, Tanzania</p>
+    </div>
+</div>
     <form>
         <input type="text" name="name" placeholder="Your Name">
         <input type="email" name="email" placeholder="Your Email">
@@ -117,6 +181,12 @@
 </div>
     <p>© 2026 JUICE999. All rights reserved.</p>
 </footer> 
+<div id="progress"></div>
+<button id="top-btn" aria-label="Back to top">↑</button>
+<a href="https://wa.me/255620804328?text=Hello%20Faraji%2C%20I%20saw%20your%20portfolio" target="_blank" id="wa-btn" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+<div id="toast">Copied!</div>
 <script src="script.js"></script>
 </body>
 </html>

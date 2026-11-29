@@ -459,3 +459,311 @@ body.dark .tags span {
     background: #2a3b55;
     color: #9cc9ff;
 }
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 70px; }
+
+.typing {
+    font-size: 24px;
+    color: #4da3ff;
+    margin-bottom: 15px;
+    min-height: 36px;
+}
+.cursor { animation: blink 0.8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: linear-gradient(90deg, #4da3ff, #0077ff);
+    z-index: 200;
+}
+
+#top-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 22px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 150;
+}
+#top-btn.show { opacity: 1; pointer-events: auto; }
+
+nav a.active {
+    color: #4da3ff;
+    border-bottom: 2px solid #4da3ff;
+}
+/* Loader */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #0b1d3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: opacity 0.6s, visibility 0.6s;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.spinner {
+    width: 55px;
+    height: 55px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #4da3ff;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Filter buttons */
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+.filter-btn {
+    margin-top: 0;
+    background: transparent;
+    color: #0077ff;
+    border: 2px solid #0077ff;
+    border-radius: 25px;
+}
+.filter-btn.active, .filter-btn:hover {
+    background: #0077ff;
+    color: white;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    max-width: 600px;
+    margin: 40px auto 0;
+    padding-left: 30px;
+    text-align: left;
+    border-left: 3px solid #0077ff;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+    padding-left: 20px;
+}
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -41px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    background: #0077ff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(0, 119, 255, 0.2);
+}
+.date {
+    display: inline-block;
+    background: #e6f0ff;
+    color: #0055cc;
+    padding: 3px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+body.dark .date { background: #2a3b55; color: #9cc9ff; }
+/* Cursor glow */
+#cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    background: radial-gradient(circle, rgba(0, 119, 255, 0.25), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+@media (hover: none) {
+    #cursor-glow { display: none; }
+}
+
+/* Hamburger menu */
+#menu-btn {
+    display: none;
+    margin-top: 0;
+    padding: 8px 14px;
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #menu-btn { display: block; }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        order: 5;
+        gap: 12px;
+        padding: 10px 0;
+        text-align: center;
+    }
+
+    nav ul.open { display: flex; }
+}
+/* Light outline button */
+.btn-light {
+    background: transparent;
+    border: 2px solid white;
+    margin-left: 12px;
+}
+.btn-light:hover {
+    background: white;
+    color: #0b1d3a;
+}
+
+/* Floating WhatsApp button */
+#wa-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #25d366;
+    color: white;
+    font-size: 30px;
+    border-radius: 50%;
+    text-decoration: none;
+    z-index: 150;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+    70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* Phones: stack the hero buttons */
+@media (max-width: 480px) {
+    .hero-text .btn {
+        display: block;
+        margin: 12px auto 0;
+        max-width: 220px;
+    }
+}
+/* Navbar logo */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+.logo-img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #4da3ff;
+}
+.logo-wrap .logo { font-size: 20px; }
+
+/* Hero entrance animation */
+.hero-text h1,
+.hero-text .typing,
+.hero-text p,
+.hero-text .btn {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+}
+.hero-text h1 { animation-delay: 0.3s; }
+.hero-text .typing { animation-delay: 0.6s; }
+.hero-text p { animation-delay: 0.9s; }
+.hero-text .btn { animation-delay: 1.2s; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Contact cards */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 30px auto;
+}
+.contact-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.contact-card i {
+    font-size: 28px;
+    color: #0077ff;
+    margin-bottom: 8px;
+}
+.contact-card p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+.contact-card button,
+.contact-card .btn {
+    margin-top: 6px;
+    padding: 8px 18px;
+}
+body.dark .contact-card { background: #1e1e1e; }
+
+/* Toast message */
+#toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0b1d3a;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 300;
+}
+#toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
